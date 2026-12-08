@@ -1,0 +1,21 @@
+# material pesado (queda en disco, no se versiona)
+material_original/
+assets_prev/
+work/
+*.wav
+*.mov
+*.mp4
+material_original_2/
+work2/
+material_original_3/
+work3/
+material_original_4/
+work4/
+work5/
+work6/
+work7/
+material_ref/
+work8/
+material_special30k/
+work9/
+work10/
