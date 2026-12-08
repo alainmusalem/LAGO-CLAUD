@@ -6,7 +6,7 @@ import captions4
 W,H=1080,1920
 FB="../assets/fonts/Poppins-Bold.ttf"; FX="../assets/fonts/Poppins-ExtraBold.ttf"; FA="../assets/fonts/Anton-Regular.ttf"
 YEL=(0xFF,0xD7,0x21)
-TITLE_CY=330; LABEL_SIZE=106; LABEL_Y=290; SUB_SIZE=56; SUB_TOP=1195; CARD_Y=320
+CARD_Y2=1440; TITLE_CY=330; LABEL_SIZE=106; LABEL_Y=290; SUB_SIZE=56; SUB_TOP=1195; CARD_Y=320
 IMG_W,IMG_H,IMG_CY=360,240,1035
 IMG_CX=590          # un poco a la derecha para no tocar la columna del ranking
 CIR_D=64; CIR_CX=618; CIR_Y0=590; CIR_DY=128; NAME_X=668; NAME_W=356
@@ -94,7 +94,7 @@ def rounded_image(path,w=IMG_W,h=IMG_H,r=22):
 def card_img(i,cache={}):
     if i in cache: return cache[i]
     im=cv2.imread(f"../work/card_clean/c_{i+1:03d}.png",cv2.IMREAD_UNCHANGED)
-    crop=cv2.resize(im[70:200,95:450],None,fx=1.75,fy=1.75,interpolation=cv2.INTER_CUBIC)
+    crop=cv2.resize(im[70:200,95:450],None,fx=2.35,fy=2.35,interpolation=cv2.INTER_CUBIC)
     cache[i]=np.dstack([crop[:,:,2],crop[:,:,1],crop[:,:,0],crop[:,:,3]]); return cache[i]
 class Reader:
     def __init__(s,take):
@@ -200,7 +200,7 @@ def main(outA,outB,plan,test_frames=None):
         # tarjeta de Follow (arriba, últimos 1.85 s)
         ct=out_t-(OUT_DUR-1.85)
         if ct>=0:
-            c=ct if ct<0.6 else ct+0.4; blend(fr,card_img(min(int(c*60),155)),540,CARD_Y)
+            c=ct if ct<0.6 else ct+0.4; blend(fr,card_img(min(int(c*60),155)),540,CARD_Y2)
         bufA=np.clip(fr,0,255).astype(np.uint8)
         if eA: eA.stdin.write(bufA.tobytes())
         if eB or test_frames is not None:
